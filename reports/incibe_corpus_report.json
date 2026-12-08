@@ -1,0 +1,212 @@
+{
+  "records_read": 205534,
+  "unique_cves": 205534,
+  "duplicate_cve_rows": 0,
+  "paired_bilingual_cves": 205265,
+  "missing_or_incomplete_pairs": 269,
+  "seed": 20261118,
+  "candidate_documents_per_language": 35000,
+  "target_documents_per_language": 25000,
+  "target_documents_total": 50000,
+  "language_assignment": "one seeded random language per CVE; golden-set CVEs pinned",
+  "near_duplicate_method": {
+    "shingle_size_words": 5,
+    "similarity": "Jaccard",
+    "threshold": 0.9,
+    "scope": "within each language, among the balanced candidate pool",
+    "policy": "keep the first candidate; discard later candidates at or above threshold"
+  },
+  "filter_stats_by_language": {
+    "en": {
+      "candidate_documents": 35000,
+      "exact_duplicates_removed": 0,
+      "near_duplicates_removed": 249,
+      "documents_after_filter": 34751,
+      "duplicate_examples": [
+        {
+          "language": "en",
+          "similarity": 0.9368,
+          "kept_cve_id": "CVE-2021-35628",
+          "removed_cve_id": "CVE-2021-35636",
+          "kept_text": "CVE-2021-35628. Vulnerability in the MySQL Server product of Oracle MySQL (component: Server: Optimizer). Supported versions that are affected are 8.0.26 and prior. Easily exploitable vulnerability allows high privileged attacker with netwo",
+          "removed_text": "CVE-2021-35636. Vulnerability in the MySQL Server product of Oracle MySQL (component: Server: Optimizer). Supported versions that are affected are 8.0.26 and prior. Easily exploitable vulnerability allows high privileged attacker with netwo"
+        },
+        {
+          "language": "en",
+          "similarity": 0.9231,
+          "kept_cve_id": "CVE-2022-28264",
+          "removed_cve_id": "CVE-2022-28266",
+          "kept_text": "CVE-2022-28264. Acrobat Reader DC version 22.001.2011x (and earlier), 20.005.3033x (and earlier) and 17.012.3022x (and earlier) are affected by an out-of-bounds read vulnerability when parsing a crafted file, which could result in a read pa",
+          "removed_text": "CVE-2022-28266. Acrobat Reader DC version 22.001.2011x (and earlier), 20.005.3033x (and earlier) and 17.012.3022x (and earlier) are affected by an out-of-bounds read vulnerability when parsing a crafted file, which could result in a read pa"
+        },
+        {
+          "language": "en",
+          "similarity": 0.9549,
+          "kept_cve_id": "CVE-2022-20876",
+          "removed_cve_id": "CVE-2022-20912",
+          "kept_text": "CVE-2022-20876. Multiple vulnerabilities in the web-based management interface of Cisco Small Business RV110W, RV130, RV130W, and RV215W Routers could allow an authenticated, remote attacker to execute arbitrary code on an affected device o",
+          "removed_text": "CVE-2022-20912. Multiple vulnerabilities in the web-based management interface of Cisco Small Business RV110W, RV130, RV130W, and RV215W Routers could allow an authenticated, remote attacker to execute arbitrary code on an affected device o"
+        },
+        {
+          "language": "en",
+          "similarity": 0.9531,
+          "kept_cve_id": "CVE-2021-1170",
+          "removed_cve_id": "CVE-2021-1196",
+          "kept_text": "CVE-2021-1170. Multiple vulnerabilities in the web-based management interface of Cisco Small Business RV110W, RV130, RV130W, and RV215W Routers could allow an authenticated, remote attacker to execute arbitrary code or cause an affected dev",
+          "removed_text": "CVE-2021-1196. Multiple vulnerabilities in the web-based management interface of Cisco Small Business RV110W, RV130, RV130W, and RV215W Routers could allow an authenticated, remote attacker to execute arbitrary code or cause an affected dev"
+        },
+        {
+          "language": "en",
+          "similarity": 0.9158,
+          "kept_cve_id": "CVE-2021-34837",
+          "removed_cve_id": "CVE-2021-34847",
+          "kept_text": "CVE-2021-34837. This vulnerability allows remote attackers to execute arbitrary code on affected installations of Foxit PDF Reader 11.0.0.49893. User interaction is required to exploit this vulnerability in that the target must visit a mali",
+          "removed_text": "CVE-2021-34847. This vulnerability allows remote attackers to execute arbitrary code on affected installations of Foxit PDF Reader 11.0.0.49893. User interaction is required to exploit this vulnerability in that the target must visit a mali"
+        },
+        {
+          "language": "en",
+          "similarity": 0.9368,
+          "kept_cve_id": "CVE-2022-21436",
+          "removed_cve_id": "CVE-2022-21435",
+          "kept_text": "CVE-2022-21436. Vulnerability in the MySQL Server product of Oracle MySQL (component: Server: Optimizer). Supported versions that are affected are 8.0.28 and prior. Easily exploitable vulnerability allows high privileged attacker with netwo",
+          "removed_text": "CVE-2022-21435. Vulnerability in the MySQL Server product of Oracle MySQL (component: Server: Optimizer). Supported versions that are affected are 8.0.28 and prior. Easily exploitable vulnerability allows high privileged attacker with netwo"
+        },
+        {
+          "language": "en",
+          "similarity": 0.9,
+          "kept_cve_id": "CVE-2012-0610",
+          "removed_cve_id": "CVE-2012-0617",
+          "kept_text": "CVE-2012-0610. WebKit, as used in Apple iOS before 5.1 and iTunes before 10.6, allows remote attackers to execute arbitrary code or cause a denial of service (memory corruption and application crash) via a crafted web site, a different vuln",
+          "removed_text": "CVE-2012-0617. WebKit, as used in Apple iOS before 5.1 and iTunes before 10.6, allows remote attackers to execute arbitrary code or cause a denial of service (memory corruption and application crash) via a crafted web site, a different vuln"
+        },
+        {
+          "language": "en",
+          "similarity": 0.9549,
+          "kept_cve_id": "CVE-2022-20876",
+          "removed_cve_id": "CVE-2022-20880",
+          "kept_text": "CVE-2022-20876. Multiple vulnerabilities in the web-based management interface of Cisco Small Business RV110W, RV130, RV130W, and RV215W Routers could allow an authenticated, remote attacker to execute arbitrary code on an affected device o",
+          "removed_text": "CVE-2022-20880. Multiple vulnerabilities in the web-based management interface of Cisco Small Business RV110W, RV130, RV130W, and RV215W Routers could allow an authenticated, remote attacker to execute arbitrary code on an affected device o"
+        },
+        {
+          "language": "en",
+          "similarity": 0.9,
+          "kept_cve_id": "CVE-2012-0610",
+          "removed_cve_id": "CVE-2012-0624",
+          "kept_text": "CVE-2012-0610. WebKit, as used in Apple iOS before 5.1 and iTunes before 10.6, allows remote attackers to execute arbitrary code or cause a denial of service (memory corruption and application crash) via a crafted web site, a different vuln",
+          "removed_text": "CVE-2012-0624. WebKit, as used in Apple iOS before 5.1 and iTunes before 10.6, allows remote attackers to execute arbitrary code or cause a denial of service (memory corruption and application crash) via a crafted web site, a different vuln"
+        },
+        {
+          "language": "en",
+          "similarity": 0.9,
+          "kept_cve_id": "CVE-2012-0610",
+          "removed_cve_id": "CVE-2012-0614",
+          "kept_text": "CVE-2012-0610. WebKit, as used in Apple iOS before 5.1 and iTunes before 10.6, allows remote attackers to execute arbitrary code or cause a denial of service (memory corruption and application crash) via a crafted web site, a different vuln",
+          "removed_text": "CVE-2012-0614. WebKit, as used in Apple iOS before 5.1 and iTunes before 10.6, allows remote attackers to execute arbitrary code or cause a denial of service (memory corruption and application crash) via a crafted web site, a different vuln"
+        }
+      ]
+    },
+    "es": {
+      "candidate_documents": 35000,
+      "exact_duplicates_removed": 0,
+      "near_duplicates_removed": 126,
+      "documents_after_filter": 34874,
+      "duplicate_examples": [
+        {
+          "language": "es",
+          "similarity": 0.9315,
+          "kept_cve_id": "CVE-2022-21326",
+          "removed_cve_id": "CVE-2022-21287",
+          "kept_text": "el producto MySQL Cluster de Oracle MySQL (componente: Cluster: General (CVE-2022-21326). Una vulnerabilidad en el producto MySQL Cluster de Oracle MySQL (componente: Cluster: General). Las versiones compatibles que están afectadas son 7.4.",
+          "removed_text": "el producto MySQL Cluster de Oracle MySQL (componente: Cluster: General) (CVE-2022-21287). Una vulnerabilidad en el producto MySQL Cluster de Oracle MySQL (componente: Cluster: General). Las versiones compatibles que están afectadas son 7.4"
+        },
+        {
+          "language": "es",
+          "similarity": 0.902,
+          "kept_cve_id": "CVE-2019-15241",
+          "removed_cve_id": "CVE-2019-15248",
+          "kept_text": "la interfaz de administración basada en web de los dispositivos Cisco SPA100 Series Analog Telephone Adapters (ATAs) (CVE-2019-15241). Múltiples vulnerabilidades en los dispositivos Cisco SPA100 Series Analog Telephone Adapters (ATAs), podr",
+          "removed_text": "la interfaz de administración basada en web de los dispositivos Cisco SPA100 Series Analog Telephone Adapters (ATAs) (CVE-2019-15248). Múltiples vulnerabilidades en los dispositivos Cisco SPA100 Series Analog Telephone Adapters (ATAs), podr"
+        },
+        {
+          "language": "es",
+          "similarity": 0.9457,
+          "kept_cve_id": "CVE-2024-21026",
+          "removed_cve_id": "CVE-2024-21034",
+          "kept_text": "Oracle Complex Maintenance, Repair and Overhaul de Oracle E-Business Suite (CVE-2024-21026). Vulnerabilidad en el producto Oracle Complex Maintenance, Repair and Overhaul de Oracle E-Business Suite (componente: LOV). Las versiones compatibl",
+          "removed_text": "Oracle Complex Maintenance, Repair and Overhaul de Oracle E-Business Suite (CVE-2024-21034). Vulnerabilidad en el producto Oracle Complex Maintenance, Repair and Overhaul de Oracle E-Business Suite (componente: LOV). Las versiones compatibl"
+        },
+        {
+          "language": "es",
+          "similarity": 0.92,
+          "kept_cve_id": "CVE-2021-1551",
+          "removed_cve_id": "CVE-2021-1552",
+          "kept_text": "el envío de peticiones HTTP en la interfaz de administración basada en web de determinados Cisco Small Business 100, 300, y 500 Series Wireless Access Points (CVE-2021-1551). Múltiples vulnerabilidades en la interfaz de administración basad",
+          "removed_text": "el envío de peticiones HTTP en la interfaz de administración basada en web de determinados Cisco Small Business 100, 300, y 500 Series Wireless Access Points (CVE-2021-1552). Múltiples vulnerabilidades en la interfaz de administración basad"
+        },
+        {
+          "language": "es",
+          "similarity": 0.9119,
+          "kept_cve_id": "CVE-2016-1130",
+          "removed_cve_id": "CVE-2016-4088",
+          "kept_text": "Adobe Reader y Acrobat, Acrobat y Acrobat Reader DC Classic y Acrobat y Acrobat Reader DC Continuous sobre Windows y OS X (CVE-2016-1130). Adobe Reader y Acrobat en versiones anteriores a 11.0.16, Acrobat y Acrobat Reader DC Classic en vers",
+          "removed_text": "Adobe Reader y Acrobat, Acrobat y Acrobat Reader DC Classic y Acrobat y Acrobat Reader DC Continuous sobre Windows y OS X (CVE-2016-4088). Adobe Reader y Acrobat en versiones anteriores a 11.0.16, Acrobat y Acrobat Reader DC Classic en vers"
+        },
+        {
+          "language": "es",
+          "similarity": 0.9371,
+          "kept_cve_id": "CVE-2017-3404",
+          "removed_cve_id": "CVE-2017-3394",
+          "kept_text": "el componente Oracle Advanced Outbound Telephony de Oracle E-Business Suite (CVE-2017-3404). Vulnerabilidad en el componente Oracle Advanced Outbound Telephony de Oracle E-Business Suite (subcomponente: User Interface). Versiones compatible",
+          "removed_text": "el componente Oracle Advanced Outbound Telephony de Oracle E-Business Suite (CVE-2017-3394). Vulnerabilidad en el componente Oracle Advanced Outbound Telephony de Oracle E-Business Suite (subcomponente: User Interface). Versiones compatible"
+        },
+        {
+          "language": "es",
+          "similarity": 0.9457,
+          "kept_cve_id": "CVE-2024-21026",
+          "removed_cve_id": "CVE-2024-21030",
+          "kept_text": "Oracle Complex Maintenance, Repair and Overhaul de Oracle E-Business Suite (CVE-2024-21026). Vulnerabilidad en el producto Oracle Complex Maintenance, Repair and Overhaul de Oracle E-Business Suite (componente: LOV). Las versiones compatibl",
+          "removed_text": "Oracle Complex Maintenance, Repair and Overhaul de Oracle E-Business Suite (CVE-2024-21030). Vulnerabilidad en el producto Oracle Complex Maintenance, Repair and Overhaul de Oracle E-Business Suite (componente: LOV). Las versiones compatibl"
+        },
+        {
+          "language": "es",
+          "similarity": 0.9315,
+          "kept_cve_id": "CVE-2022-21326",
+          "removed_cve_id": "CVE-2022-21289",
+          "kept_text": "el producto MySQL Cluster de Oracle MySQL (componente: Cluster: General (CVE-2022-21326). Una vulnerabilidad en el producto MySQL Cluster de Oracle MySQL (componente: Cluster: General). Las versiones compatibles que están afectadas son 7.4.",
+          "removed_text": "el producto MySQL Cluster de Oracle MySQL (componente: Cluster: General) (CVE-2022-21289). Una vulnerabilidad en el producto MySQL Cluster de Oracle MySQL (componente: Cluster: General). Las versiones compatibles que están afectadas son 7.4"
+        },
+        {
+          "language": "es",
+          "similarity": 0.9315,
+          "kept_cve_id": "CVE-2022-21326",
+          "removed_cve_id": "CVE-2022-21356",
+          "kept_text": "el producto MySQL Cluster de Oracle MySQL (componente: Cluster: General (CVE-2022-21326). Una vulnerabilidad en el producto MySQL Cluster de Oracle MySQL (componente: Cluster: General). Las versiones compatibles que están afectadas son 7.4.",
+          "removed_text": "el producto MySQL Cluster de Oracle MySQL (componente: Cluster: General) (CVE-2022-21356). Una vulnerabilidad en el producto MySQL Cluster de Oracle MySQL (componente: Cluster: General). Las versiones compatibles que están afectadas son 7.4"
+        },
+        {
+          "language": "es",
+          "similarity": 0.9275,
+          "kept_cve_id": "CVE-2022-20840",
+          "removed_cve_id": "CVE-2022-20839",
+          "kept_text": "Cisco Firepower Management Center (FMC) (CVE-2022-20840). Múltiples vulnerabilidades en la interfaz de administración basada en web del software Cisco Firepower Management Center (FMC) podrían permitir que un atacante remoto autenticado lle",
+          "removed_text": "Cisco Firepower Management Center (FMC) (CVE-2022-20839). Múltiples vulnerabilidades en la interfaz de administración basada en web del software Cisco Firepower Management Center (FMC) podrían permitir que un atacante remoto autenticado lle"
+        }
+      ]
+    }
+  },
+  "final_documents_by_language": {
+    "en": 25000,
+    "es": 25000
+  },
+  "final_documents": 50000,
+  "pinned_golden_cves": {
+    "CVE-2022-20104": "es",
+    "CVE-2006-3952": "en",
+    "CVE-2022-45711": "en",
+    "CVE-2023-5961": "es",
+    "CVE-2022-28915": "en",
+    "CVE-2014-4060": "es"
+  },
+  "corpus_file": "C:\\Users\\jaime\\Proyectos\\cybersecurity-rag\\data\\processed\\corpus_incibe_filtrado.jsonl",
+  "report_file": "C:\\Users\\jaime\\Proyectos\\cybersecurity-rag\\reports\\incibe_corpus_report.json"
+}

@@ -1,0 +1,169 @@
+{
+  "question_count": 6,
+  "checked": 6,
+  "citation_valid": 6,
+  "results": [
+    {
+      "id": "Q1",
+      "answer": "En CVE-2022-20104 puede divulgarse información debido a un control de acceso inapropiado en el daemon aee [CVE-2022-20104]. La condición de acceso descrita permite una divulgación local sin necesidad de privilegios de ejecución adicionales ni interacción del usuario [CVE-2022-20104].",
+      "sources": [
+        {
+          "cve_id": "CVE-2022-20104",
+          "title": "aee daemon",
+          "language": "es",
+          "url": "https://www.incibe.es/incibe-cert/alerta-temprana/vulnerabilidades/cve-2022-20104"
+        }
+      ],
+      "citation_check": {
+        "valid": true,
+        "missing_citations": false,
+        "unknown_citations": [],
+        "cited_cve_ids": [
+          "CVE-2022-20104"
+        ],
+        "available_cve_ids": [
+          "CVE-2022-20104"
+        ]
+      }
+    },
+    {
+      "id": "Q2",
+      "answer": "CVE-2006-3952 can be exploited by remote attackers executing arbitrary code through a stack-based buffer overflow in the EFS Software Easy File Sharing FTP Server 2.0 [CVE-2006-3952]. This vulnerability occurs when a long argument is passed to the PASS command [CVE-2006-3952]. The details are obtained from third-party information, and the provenance of this information is unknown [CVE-2006-3952].",
+      "sources": [
+        {
+          "cve_id": "CVE-2006-3952",
+          "title": "CVE-2006-3952",
+          "language": "en",
+          "url": "https://www.incibe.es/incibe-cert/alerta-temprana/vulnerabilidades/cve-2006-3952"
+        }
+      ],
+      "citation_check": {
+        "valid": true,
+        "missing_citations": false,
+        "unknown_citations": [],
+        "cited_cve_ids": [
+          "CVE-2006-3952"
+        ],
+        "available_cve_ids": [
+          "CVE-2006-3952"
+        ]
+      }
+    },
+    {
+      "id": "Q3",
+      "answer": "El firmware ioLogik E1200 v3.3 y anteriores sufre una vulnerabilidad de Cross-Site Request Forgery (CSRF) [CVE-2023-5961]. Un atacante podría engañar a un cliente para que realice solicitudes no intencionadas al servidor web, permitiendo así realizar operaciones en nombre del usuario víctima.",
+      "sources": [
+        {
+          "cve_id": "CVE-2023-5961",
+          "title": "ioLogik E1200",
+          "language": "es",
+          "url": "https://www.incibe.es/incibe-cert/alerta-temprana/vulnerabilidades/cve-2023-5961"
+        }
+      ],
+      "citation_check": {
+        "valid": true,
+        "missing_citations": false,
+        "unknown_citations": [],
+        "cited_cve_ids": [
+          "CVE-2023-5961"
+        ],
+        "available_cve_ids": [
+          "CVE-2023-42771",
+          "CVE-2023-43627",
+          "CVE-2023-4466",
+          "CVE-2023-49897",
+          "CVE-2023-5961"
+        ]
+      }
+    },
+    {
+      "id": "Q4",
+      "answer": "CVE-2022-28915 affects D-Link DIR-816 firmware A2_v1.10CNB04 through the `/goform/setSysAdm` endpoint using the `admuser` and `admpass` parameters [CVE-2022-28915]. CVE-2022-42999 also impacts D-Link DIR-816 A2 1.10 B05 via the same endpoint and parameters, but does not explicitly confirm the specific firmware version A2_v1.10CNB04 [CVE-2022-42999].",
+      "sources": [
+        {
+          "cve_id": "CVE-2022-28915",
+          "title": "CVE-2022-28915",
+          "language": "en",
+          "url": "https://www.incibe.es/incibe-cert/alerta-temprana/vulnerabilidades/cve-2022-28915"
+        },
+        {
+          "cve_id": "CVE-2022-42999",
+          "title": "CVE-2022-42999",
+          "language": "en",
+          "url": "https://www.incibe.es/incibe-cert/alerta-temprana/vulnerabilidades/cve-2022-42999"
+        }
+      ],
+      "citation_check": {
+        "valid": true,
+        "missing_citations": false,
+        "unknown_citations": [],
+        "cited_cve_ids": [
+          "CVE-2022-28915",
+          "CVE-2022-42999"
+        ],
+        "available_cve_ids": [
+          "CVE-2022-28915",
+          "CVE-2022-29321",
+          "CVE-2022-29323",
+          "CVE-2022-37133",
+          "CVE-2022-42999"
+        ]
+      }
+    },
+    {
+      "id": "Q5",
+      "answer": "En el IP-COM M50, la entrada `hostname` en la función `formSetNetCheckTools` permite inyectar comandos [CVE-2022-45711].",
+      "sources": [
+        {
+          "cve_id": "CVE-2022-45711",
+          "title": "CVE-2022-45711",
+          "language": "en",
+          "url": "https://www.incibe.es/incibe-cert/alerta-temprana/vulnerabilidades/cve-2022-45711"
+        }
+      ],
+      "citation_check": {
+        "valid": true,
+        "missing_citations": false,
+        "unknown_citations": [],
+        "cited_cve_ids": [
+          "CVE-2022-45711"
+        ],
+        "available_cve_ids": [
+          "CVE-2022-24171",
+          "CVE-2022-45709",
+          "CVE-2022-45711",
+          "CVE-2022-45717",
+          "CVE-2023-46370"
+        ]
+      }
+    },
+    {
+      "id": "Q6",
+      "answer": "When a crafted Office document exploits the use-after-free flaw in MCPlayer.dll, it causes the deletion of the CSyncBasePlayer object [CVE-2014-4060].",
+      "sources": [
+        {
+          "cve_id": "CVE-2014-4060",
+          "title": "MCPlayer.dll en Microsoft Windows Media Center TV Pack y Windows Media Center",
+          "language": "es",
+          "url": "https://www.incibe.es/incibe-cert/alerta-temprana/vulnerabilidades/cve-2014-4060"
+        }
+      ],
+      "citation_check": {
+        "valid": true,
+        "missing_citations": false,
+        "unknown_citations": [],
+        "cited_cve_ids": [
+          "CVE-2014-4060"
+        ],
+        "available_cve_ids": [
+          "CVE-2007-0947",
+          "CVE-2010-2745",
+          "CVE-2014-1776",
+          "CVE-2014-4060",
+          "CVE-2023-32616"
+        ]
+      }
+    }
+  ],
+  "note": "A valid citation must identify a CVE present in the retrieved context. Human review is still needed to confirm that the cited CVE supports the specific claim."
+}

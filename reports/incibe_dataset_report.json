@@ -1,0 +1,32 @@
+{
+  "source_file": "C:\\Users\\jaime\\Proyectos\\cybersecurity-rag\\data\\raw\\resultados.json",
+  "records_read": 205534,
+  "unique_cves": 205534,
+  "duplicate_cve_rows": 0,
+  "paired_bilingual_cves": 205265,
+  "missing_or_incomplete_pairs": 269,
+  "mean_description_chars_en": 302.8439,
+  "mean_description_chars_es": 355.8174,
+  "sample_cves": 200,
+  "sample_documents": 200,
+  "sample_documents_by_language": {
+    "en": 100,
+    "es": 100
+  },
+  "sample_policy": "one randomly assigned language per CVE; balanced 50:50",
+  "candidate_cves_with_a_bilingual_pair": 205265,
+  "estimated_documents_one_language_per_cve": 205265,
+  "documents_if_both_languages_were_indexed": 410530,
+  "record_keys_frequency": {
+    "_id": 205534,
+    "cveId": 205534,
+    "descriptions": 205534,
+    "datos_segunda_coleccion": 205534
+  },
+  "description_array_lengths": {
+    "2": 205282,
+    "1": 252
+  },
+  "sample_file": "C:\\Users\\jaime\\Proyectos\\cybersecurity-rag\\data\\sample\\muestra_incibe.jsonl",
+  "random_seed": 20261111
+}

@@ -1,0 +1,364 @@
+{
+  "question_count": 6,
+  "golden_set_validation": {
+    "path": "C:\\Users\\jaime\\Proyectos\\cybersecurity-rag\\data\\sample\\golden_set.jsonl",
+    "question_count": 6,
+    "cross_lingual_count": 2,
+    "cross_lingual_ids": [
+      "Q5",
+      "Q6"
+    ],
+    "meaningfully_filtered_count": 2,
+    "meaningfully_filtered_ids": [
+      "Q3",
+      "Q4"
+    ],
+    "questions_with_cve_id_in_text": [
+      "Q1",
+      "Q2"
+    ],
+    "cross_lingual_language_mismatches": [],
+    "minimums_for_final_set": {
+      "approx_questions": 50,
+      "cross_lingual_at_50": 10,
+      "meaningful_filters": 20
+    },
+    "current_seed_set_meets_final_size": false,
+    "current_seed_set_meets_cross_lingual_ratio": true,
+    "current_seed_set_meets_filter_minimum": false,
+    "note": "Identifier questions are allowed as a small lookup control, but should not dominate semantic retrieval evaluation. Questions 1 and 2 in the proposal seed contain CVE IDs."
+  },
+  "aggregate_by_mode": {
+    "vector": {
+      "hit_rate": 1.0,
+      "mean_recall": 1.0,
+      "mrr": 0.8889,
+      "cross_lingual_hit_rate": 1.0,
+      "filtered_hit_rate": 1.0,
+      "direct_identifier_hit_rate": 1.0,
+      "hnsw_filtered_underfilled_questions": 0,
+      "hnsw_exact_fallback_questions": 0
+    },
+    "full_text": {
+      "hit_rate": 0.3333,
+      "mean_recall": 0.3333,
+      "mrr": 0.3333,
+      "cross_lingual_hit_rate": 0.0,
+      "filtered_hit_rate": 0.0,
+      "direct_identifier_hit_rate": 1.0,
+      "hnsw_filtered_underfilled_questions": 0,
+      "hnsw_exact_fallback_questions": 0
+    },
+    "hybrid": {
+      "hit_rate": 1.0,
+      "mean_recall": 1.0,
+      "mrr": 0.8889,
+      "cross_lingual_hit_rate": 1.0,
+      "filtered_hit_rate": 1.0,
+      "direct_identifier_hit_rate": 1.0,
+      "hnsw_filtered_underfilled_questions": 0,
+      "hnsw_exact_fallback_questions": 0
+    }
+  },
+  "per_question": [
+    {
+      "id": "Q1",
+      "type": "monolingual",
+      "cross_lingual": false,
+      "meaningful_filter": false,
+      "contains_cve_identifier": true,
+      "modes": {
+        "vector": {
+          "hit": true,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "retrieved_ids": [
+            "CVE-2022-20104"
+          ],
+          "filter_fallback": false,
+          "underfilled": false
+        },
+        "full_text": {
+          "hit": true,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "retrieved_ids": [
+            "CVE-2022-20104"
+          ],
+          "filter_fallback": false,
+          "underfilled": false
+        },
+        "hybrid": {
+          "hit": true,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "retrieved_ids": [
+            "CVE-2022-20104"
+          ],
+          "filter_fallback": false,
+          "underfilled": false
+        }
+      }
+    },
+    {
+      "id": "Q2",
+      "type": "monolingual",
+      "cross_lingual": false,
+      "meaningful_filter": false,
+      "contains_cve_identifier": true,
+      "modes": {
+        "vector": {
+          "hit": true,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "retrieved_ids": [
+            "CVE-2006-3952"
+          ],
+          "filter_fallback": false,
+          "underfilled": false
+        },
+        "full_text": {
+          "hit": true,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "retrieved_ids": [
+            "CVE-2006-3952"
+          ],
+          "filter_fallback": false,
+          "underfilled": false
+        },
+        "hybrid": {
+          "hit": true,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "retrieved_ids": [
+            "CVE-2006-3952"
+          ],
+          "filter_fallback": false,
+          "underfilled": false
+        }
+      }
+    },
+    {
+      "id": "Q3",
+      "type": "filtered_monolingual",
+      "cross_lingual": false,
+      "meaningful_filter": true,
+      "contains_cve_identifier": false,
+      "modes": {
+        "vector": {
+          "hit": true,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "retrieved_ids": [
+            "CVE-2023-5961",
+            "CVE-2023-42771",
+            "CVE-2023-43627",
+            "CVE-2023-49897",
+            "CVE-2023-4466",
+            "CVE-2023-6093",
+            "CVE-2023-5154",
+            "CVE-2023-39269",
+            "CVE-2023-46681",
+            "CVE-2023-49134"
+          ],
+          "filter_fallback": false,
+          "underfilled": false
+        },
+        "full_text": {
+          "hit": false,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "retrieved_ids": [],
+          "filter_fallback": false,
+          "underfilled": false
+        },
+        "hybrid": {
+          "hit": true,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "retrieved_ids": [
+            "CVE-2023-5961",
+            "CVE-2023-42771",
+            "CVE-2023-43627",
+            "CVE-2023-49897",
+            "CVE-2023-4466",
+            "CVE-2023-6093",
+            "CVE-2023-26220",
+            "CVE-2023-5154",
+            "CVE-2023-46389",
+            "CVE-2023-39269"
+          ],
+          "filter_fallback": false,
+          "underfilled": false
+        }
+      }
+    },
+    {
+      "id": "Q4",
+      "type": "filtered_monolingual",
+      "cross_lingual": false,
+      "meaningful_filter": true,
+      "contains_cve_identifier": false,
+      "modes": {
+        "vector": {
+          "hit": true,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "retrieved_ids": [
+            "CVE-2022-28915",
+            "CVE-2022-42999",
+            "CVE-2022-37133",
+            "CVE-2022-29321",
+            "CVE-2022-29323",
+            "CVE-2022-28557",
+            "CVE-2022-44808",
+            "CVE-2022-37128",
+            "CVE-2022-46641",
+            "CVE-2022-37057"
+          ],
+          "filter_fallback": false,
+          "underfilled": false
+        },
+        "full_text": {
+          "hit": false,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "retrieved_ids": [],
+          "filter_fallback": false,
+          "underfilled": false
+        },
+        "hybrid": {
+          "hit": true,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "retrieved_ids": [
+            "CVE-2022-28915",
+            "CVE-2022-42999",
+            "CVE-2022-37133",
+            "CVE-2022-29321",
+            "CVE-2022-29323",
+            "CVE-2022-28557",
+            "CVE-2022-44808",
+            "CVE-2022-37128",
+            "CVE-2022-46641",
+            "CVE-2022-37057"
+          ],
+          "filter_fallback": false,
+          "underfilled": false
+        }
+      }
+    },
+    {
+      "id": "Q5",
+      "type": "cross_lingual",
+      "cross_lingual": true,
+      "meaningful_filter": false,
+      "contains_cve_identifier": false,
+      "modes": {
+        "vector": {
+          "hit": true,
+          "recall": 1.0,
+          "reciprocal_rank": 0.3333333333333333,
+          "retrieved_ids": [
+            "CVE-2022-45709",
+            "CVE-2022-45717",
+            "CVE-2022-45711",
+            "CVE-2023-46370",
+            "CVE-2022-24171",
+            "CVE-2024-22093",
+            "CVE-2018-20218",
+            "CVE-2017-12339",
+            "CVE-2020-21999",
+            "CVE-2022-28583"
+          ],
+          "filter_fallback": false,
+          "underfilled": false
+        },
+        "full_text": {
+          "hit": false,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "retrieved_ids": [],
+          "filter_fallback": false,
+          "underfilled": false
+        },
+        "hybrid": {
+          "hit": true,
+          "recall": 1.0,
+          "reciprocal_rank": 0.3333333333333333,
+          "retrieved_ids": [
+            "CVE-2022-45709",
+            "CVE-2022-45717",
+            "CVE-2022-45711",
+            "CVE-2023-46370",
+            "CVE-2022-24171",
+            "CVE-2024-22093",
+            "CVE-2018-20218",
+            "CVE-2017-12339",
+            "CVE-2020-21999",
+            "CVE-2022-28583"
+          ],
+          "filter_fallback": false,
+          "underfilled": false
+        }
+      }
+    },
+    {
+      "id": "Q6",
+      "type": "cross_lingual",
+      "cross_lingual": true,
+      "meaningful_filter": false,
+      "contains_cve_identifier": false,
+      "modes": {
+        "vector": {
+          "hit": true,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "retrieved_ids": [
+            "CVE-2014-4060",
+            "CVE-2010-2745",
+            "CVE-2007-0947",
+            "CVE-2023-32616",
+            "CVE-2014-1776",
+            "CVE-2018-3945",
+            "CVE-2020-16915",
+            "CVE-2016-7289",
+            "CVE-2013-3245",
+            "CVE-2006-3493"
+          ],
+          "filter_fallback": false,
+          "underfilled": false
+        },
+        "full_text": {
+          "hit": false,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "retrieved_ids": [],
+          "filter_fallback": false,
+          "underfilled": false
+        },
+        "hybrid": {
+          "hit": true,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "retrieved_ids": [
+            "CVE-2014-4060",
+            "CVE-2010-2745",
+            "CVE-2007-0947",
+            "CVE-2023-32616",
+            "CVE-2014-1776",
+            "CVE-2018-3945",
+            "CVE-2020-16915",
+            "CVE-2016-7289",
+            "CVE-2013-3245",
+            "CVE-2006-3493"
+          ],
+          "filter_fallback": false,
+          "underfilled": false
+        }
+      }
+    }
+  ],
+  "warning": "The existing file is a six-question proposal seed set, not a frozen, manually pooled and judged final golden set. Treat these scores as a smoke measurement only."
+}
