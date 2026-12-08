@@ -49,16 +49,37 @@ The ingestion run records the model, dimension, chunk size, prefix, strategy, co
 
 ## 3. Index and retrieval measurements
 
-The schema starts without a vector index, so exact vector search is the reference. After ingestion:
+Run `python scripts/init_db.py` before using an existing database. It migrates the
+stored search vectors to a generated column, backfills the language from documents
+and recreates the GIN index. Embeddings remain in place.
+
+After the full corpus is ingested:
 
 ```powershell
 python scripts/benchmark_indexes.py
-python scripts/evaluate_baseline.py
+python scripts/export_lab9.py
 ```
 
-The benchmark recomputes IVFFlat `lists` from the actual chunk count (`rows / 1000` up to one million), tests several `probes`, and tests HNSW `ef_search` settings with `m=16`, `ef_construction=64`. It reports recall@10 against exact results, latency after warm-up, index size, and the fastest IVFFlat/HNSW settings at their highest common observed recall. The report's scores are provisional until the final golden set is frozen.
+The benchmark blocks project writes while it measures exact search, builds both
+approximate indexes in turn, and leaves the selected index in place. If a
+database step fails, the transaction rolls back its index changes. It measures
+a fixed, language-stratified sample of 200 stored chunks against exact chunk IDs.
+It records vector norms, corpus and sample counts by language, build time, size,
+latency, recall, and verified plans in `reports/lab9_index_benchmark.json`.
+Table 2 uses the lowest tested query parameter that reaches recall ≥ 0.95.
+[pgvector index documentation](https://github.com/pgvector/pgvector#ivfflat)
 
-Filtered HNSW searches use pgvector iterative scans. The benchmark compares scans with iteration disabled and enabled. Normal retrieval detects underfilled filtered results and falls back to exact filtered vector search, marking the result with `hnsw_filter_fallback` so the silent-filter problem is measurable.
+The same run tests HNSW with the most selective eligible single language, exact-year
+or tag filter. It saves the number of matching chunks, the HNSW plan, and the result
+counts before and after a remedy when needed. The export verifies the hybrid
+candidate constraint and singular/plural matching, and saves the measured evidence
+and schema in `output/lab9.zip`. Generating the ZIP requires the local E5 model for
+the example questions. The existing `reports/index_benchmark.json` contains the
+earlier six-question experiment.
+
+`python scripts/evaluate_baseline.py` requires the proposal or golden-set JSONL
+configured by `GOLDEN_SET_PATH`. It forces exact vector search and stores plans
+captured in the same sessions as retrieval.
 
 `rag.retrieval.retrieve()` supports `vector`, `full_text`, and reciprocal-rank-fusion `hybrid` modes. Questions containing a CVE identifier use an exact `documents.cve_id` lookup first and are reported separately as lookup controls. Filters are parameterized and support `language`, `cve_year`, `affected_platforms`, `affected_vendors`, `vulnerability_types`, and `affected_system_contains`.
 
@@ -71,6 +92,64 @@ hits = retrieve(
     filters={"affected_platforms": ["windows"], "cve_year": {"min": 2020, "max": 2025}},
 )
 ```
+
+## Lab 10: golden set and relevance pool
+
+Lab 10 question text and relevance labels must be written and checked manually. The
+CSV files are not included until their author has read the source documents.
+
+Create `data/golden_set/questions.csv` with the exact header
+`query_id,query,query_language,cross_lingual,filters,source_doc`, and
+`data/golden_set/unanswerable.csv` with
+`query_id,query,query_language`. The latter contains U1 through U5. Keep questions
+in English or Spanish, use CVE IDs as stable source identifiers, and write filters
+as JSON in the CSV cell. Do not put document IDs in the question text.
+
+Write your relevance criterion to
+`data/golden_set/relevance_criterion.txt` before assigning judgments. The set
+should contain about 50 questions, at least 20% cross-lingual and at least 20 with
+a metadata filter. Do not use a language-only filter to make a question
+cross-lingual.
+
+Run the exact-search pool builder after writing the complete question files:
+
+```powershell
+python scripts/pool.py
+```
+
+It collects five distinct documents per retrieval mode, expands the chunk request
+until it has five documents or exhausts the corpus, adds the source document as
+relevant, and keeps previous labels when updating the pool. The judging CSV is
+shuffled and omits mode and rank. `pool_runs.csv` and
+`reports/lab10_pool_plans.json` preserve retrieval provenance and exact-search
+plans separately.
+
+Read each pooled document before entering a 0 or 1 in
+`data/golden_set/pool_to_judge.csv`. A chunk excerpt helps locate the answer, and
+the document itself is the unit of judgment. Then check the five unanswerable
+questions and all three search modes:
+
+```powershell
+python scripts/check_unanswerable.py
+```
+
+Read each displayed result and mark `manual_review` as `no` only if it does not
+answer the question. Set `manual_review_complete` to true only after reviewing
+all 15 question and mode entries.
+
+Validate the CSVs and document metadata, export the explicit labels to
+`judgments.csv`, and write the composition summary:
+
+```powershell
+python scripts/validate_lab10.py --export-judgments
+python scripts/export_lab10.py
+```
+
+The validator checks stable identifiers, source filters, filter selectivity,
+cross-lingual judgments, question counts, manual labels, and CSV headers. Use
+`--without-db` only for a preliminary format check. The final export requires
+the manual review fields to be complete and all validation checks to pass.
+
 
 ## 4. Alternative chunking and the golden set
 

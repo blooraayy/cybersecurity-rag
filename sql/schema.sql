@@ -37,7 +37,11 @@ CREATE TABLE IF NOT EXISTS chunks (
     document_id BIGINT NOT NULL REFERENCES documents(document_id) ON DELETE CASCADE,
     chunk_index INTEGER NOT NULL,
     content TEXT NOT NULL,
-    search_vector TSVECTOR NOT NULL,
+    language TEXT NOT NULL CHECK (language IN ('en', 'es')),
+    search_vector TSVECTOR GENERATED ALWAYS AS (to_tsvector(
+            CASE language WHEN 'es' THEN 'pg_catalog.spanish'::regconfig
+                          ELSE 'pg_catalog.english'::regconfig END, content
+        )) STORED NOT NULL,
     embedding VECTOR(768) NOT NULL,
     created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
     UNIQUE (document_id, chunk_index)
@@ -65,4 +69,26 @@ CREATE INDEX IF NOT EXISTS documents_platforms_gin_idx ON documents USING GIN(af
 CREATE INDEX IF NOT EXISTS documents_vendors_gin_idx ON documents USING GIN(affected_vendors);
 CREATE INDEX IF NOT EXISTS documents_vuln_types_gin_idx ON documents USING GIN(vulnerability_types);
 CREATE INDEX IF NOT EXISTS chunks_document_idx ON chunks(document_id);
+-- Upgrade chunks written before language-specific full-text search.
+DO $migration$
+BEGIN
+    IF EXISTS (
+        SELECT 1 FROM information_schema.columns
+        WHERE table_schema = 'cybersecurity_rag' AND table_name = 'chunks'
+          AND column_name = 'search_vector' AND is_generated = 'NEVER'
+    ) THEN
+        ALTER TABLE chunks ADD COLUMN language TEXT CHECK (language IN ('en', 'es'));
+        UPDATE chunks c SET language = d.language
+        FROM documents d WHERE d.document_id = c.document_id;
+        ALTER TABLE chunks ALTER COLUMN language SET NOT NULL;
+        ALTER TABLE chunks DROP COLUMN search_vector;
+        ALTER TABLE chunks ADD COLUMN search_vector TSVECTOR
+            GENERATED ALWAYS AS (to_tsvector(
+            CASE language WHEN 'es' THEN 'pg_catalog.spanish'::regconfig
+                          ELSE 'pg_catalog.english'::regconfig END, content
+        )) STORED NOT NULL;
+    END IF;
+END;
+$migration$;
+
 CREATE INDEX IF NOT EXISTS chunks_search_gin_idx ON chunks USING GIN(search_vector);

@@ -102,82 +102,146 @@ def search_cve_id(conn, cve_id: str, k: int = 5, filters: dict | None = None) ->
         row["hnsw_filter_fallback"] = False
     return results
 
-def search_vector(conn, query_vector: list[float], k: int = 10, filters: dict | None = None,
-                  index_mode: str = "auto", ef_search: int = 100, ivf_probes: int = 8,
-                  fallback_on_underfill: bool = True, hnsw_iterative: bool = True) -> list[dict]:
-    filter_sql, filter_params = _filters(filters)
-    vector = vector_literal(query_vector)
-    fetch_k = max(k * 4, k)
-    with conn.transaction():
-        if index_mode == "exact":
-            conn.execute("SET LOCAL enable_indexscan = off")
-            conn.execute("SET LOCAL enable_bitmapscan = off")
-        elif index_mode in {"hnsw", "auto"}:
-            conn.execute(f"SET LOCAL hnsw.ef_search = {max(1, int(ef_search))}")
-            if filters:
-                mode = "strict_order" if hnsw_iterative else "off"
-                conn.execute(f"SET LOCAL hnsw.iterative_scan = {mode}")
-        elif index_mode == "ivfflat":
-            conn.execute(f"SET LOCAL ivfflat.probes = {max(1, int(ivf_probes))}")
-            if filters:
-                conn.execute("SET LOCAL ivfflat.iterative_scan = relaxed_order")
-                conn.execute("SET LOCAL ivfflat.max_probes = 32768")
+RESULT_COLUMNS = """d.cve_id, d.language, d.title, d.source_url, d.cve_year,
+    d.affected_system_label, d.affected_platforms, d.affected_vendors,
+    d.vulnerability_types, c.document_id, c.chunk_id, c.chunk_index, c.content"""
 
-        cursor = conn.execute(
-            f"""SELECT d.cve_id, d.language, d.title, d.source_url, d.cve_year,
-                       d.affected_system_label, d.affected_platforms, d.affected_vendors,
-                       d.vulnerability_types, c.document_id, c.chunk_id, c.chunk_index,
-                       c.content, c.embedding <=> %s::vector AS distance
+
+def _vector_settings(conn, index_mode, filters, ef_search, ivf_probes, hnsw_iterative=True):
+    if index_mode in {"hnsw", "auto"}:
+        conn.execute("SELECT set_config('hnsw.ef_search', %s, true)", (str(int(ef_search)),))
+        if filters:
+            mode = "strict_order" if hnsw_iterative else "off"
+            conn.execute("SELECT set_config('hnsw.iterative_scan', %s, true)", (mode,))
+    elif index_mode == "ivfflat":
+        conn.execute("SELECT set_config('ivfflat.probes', %s, true)", (str(int(ivf_probes)),))
+        if filters:
+            conn.execute("SET LOCAL ivfflat.iterative_scan = relaxed_order")
+            conn.execute("SET LOCAL ivfflat.max_probes = 32768")
+    elif index_mode != "exact":
+        raise ValueError(f"Unknown vector search mode: {index_mode}")
+
+
+def _vector_query(query_vector, k, filters, index_mode):
+    filter_sql, filter_params = _filters(filters)
+    # Ordering by an expression forces an exact sort while letting filters use their indexes.
+    order = "distance + 0.0, chunk_id" if index_mode == "exact" else "distance"
+    return (
+        f"""SELECT * FROM (
+                SELECT {RESULT_COLUMNS}, c.embedding <=> %s::vector AS distance
                 FROM chunks c JOIN documents d USING (document_id)
                 WHERE {filter_sql}
-                ORDER BY c.embedding <=> %s::vector
-                LIMIT %s""",
-            (vector, *filter_params, vector, fetch_k),
-        )
-        rows = cursor.fetchall()
-        names = [desc.name for desc in cursor.description]
-    results = [dict(zip(names, row)) for row in rows]
-    unique = _dedupe_documents(results, k)
+            ) candidates ORDER BY {order} LIMIT %s""",
+        (vector_literal(query_vector), *filter_params, k),
+    )
 
-    underfilled = bool(filters) and len(unique) < k
-    if index_mode in {"hnsw", "auto"} and filters and underfilled and fallback_on_underfill:
-        # Approximate scans filter after visiting candidates. Run an exact filtered fallback
-        # so callers can detect and measure the silent under-fill on this corpus.
-        exact = search_vector(conn, query_vector, k, filters, index_mode="exact", fallback_on_underfill=False)
+
+def _text_query(query, k, filters):
+    filter_sql, filter_params = _filters(filters)
+    branches = []
+    params = []
+    for language, config in (("en", "english"), ("es", "spanish")):
+        branches.append(f"""
+            SELECT {RESULT_COLUMNS}, ts_rank_cd(c.search_vector, q.tsq) AS score
+            FROM chunks c JOIN documents d USING (document_id)
+            CROSS JOIN websearch_to_tsquery('pg_catalog.{config}', %s) AS q(tsq)
+            WHERE c.language = %s AND c.search_vector @@ q.tsq AND {filter_sql}
+        """)
+        params.extend((query, language, *filter_params))
+    return " UNION ALL ".join(branches) + " ORDER BY score DESC, chunk_id LIMIT %s", (*params, k)
+
+
+def _rows(conn, query, params, plans=None, label=None):
+    if plans is not None:
+        plans.append({"mode": label, "plan": [
+            line for (line,) in conn.execute("EXPLAIN " + query, params)
+        ]})
+    cursor = conn.execute(query, params)
+    names = [desc.name for desc in cursor.description]
+    return [dict(zip(names, row)) for row in cursor.fetchall()]
+
+
+def search_vector(conn, query_vector: list[float], k: int = 10, filters: dict | None = None,
+                  index_mode: str = "auto", ef_search: int = 100, ivf_probes: int = 8,
+                  fallback_on_underfill: bool = True, hnsw_iterative: bool = True,
+                  plans: list | None = None) -> list[dict]:
+    query, params = _vector_query(query_vector, max(k * 4, k), filters, index_mode)
+    with conn.transaction():
+        _vector_settings(conn, index_mode, filters, ef_search, ivf_probes, hnsw_iterative)
+        rows = _rows(conn, query, params, plans, "vector")
+
+    results = _dedupe_documents(rows, k)
+    underfilled = bool(filters) and len(results) < k
+    if index_mode in {"hnsw", "auto"} and underfilled and fallback_on_underfill:
+        exact = search_vector(conn, query_vector, k, filters, index_mode="exact",
+                              fallback_on_underfill=False, plans=plans)
         for row in exact:
             row["hnsw_filter_fallback"] = True
         return exact
-    for row in unique:
-        row.setdefault("hnsw_filter_fallback", False)
+    for row in results:
+        row["hnsw_filter_fallback"] = False
         row["underfilled"] = underfilled
         row["score"] = 1.0 - float(row["distance"])
-    return unique
+    return results
 
 
-def search_full_text(conn, query: str, k: int = 10, filters: dict | None = None) -> list[dict]:
-    filter_sql, filter_params = _filters(filters)
-    with conn.transaction():
-        cursor = conn.execute(
-            f"""WITH q AS (SELECT websearch_to_tsquery('simple', %s) AS tsq)
-                SELECT d.cve_id, d.language, d.title, d.source_url, d.cve_year,
-                       d.affected_system_label, d.affected_platforms, d.affected_vendors,
-                       d.vulnerability_types, c.document_id, c.chunk_id, c.chunk_index,
-                       c.content, ts_rank_cd(c.search_vector, q.tsq) AS score
-                FROM chunks c JOIN documents d USING (document_id) CROSS JOIN q
-                WHERE c.search_vector @@ q.tsq AND {filter_sql}
-                ORDER BY score DESC, c.chunk_id
-                LIMIT %s""",
-            (query, *filter_params, max(k * 4, k)),
+def search_full_text(conn, query: str, k: int = 10, filters: dict | None = None,
+                     plans: list | None = None) -> list[dict]:
+    sql, params = _text_query(query, max(k * 4, k), filters)
+    return _dedupe_documents(_rows(conn, sql, params, plans, "full_text"), k)
+
+
+def _search_hybrid(conn, query, query_vector, k, filters, index_mode, ef_search, ivf_probes, plans):
+    candidates = max(3 * k, 10)
+    vector_sql, vector_args = _vector_query(query_vector, candidates * 4, filters, index_mode)
+    text_sql, text_args = _text_query(query, candidates * 4, filters)
+    sql = f"""
+        WITH vector_chunks AS MATERIALIZED ({vector_sql}),
+        text_chunks AS MATERIALIZED ({text_sql}),
+        vector_docs AS (
+            SELECT DISTINCT ON (cve_id) * FROM vector_chunks
+            ORDER BY cve_id, distance, chunk_id
+        ), text_docs AS (
+            SELECT DISTINCT ON (cve_id) * FROM text_chunks
+            ORDER BY cve_id, score DESC, chunk_id
+        ), v AS MATERIALIZED (
+            SELECT *, row_number() OVER (ORDER BY distance, chunk_id) AS rank
+            FROM vector_docs ORDER BY distance, chunk_id LIMIT %s
+        ), t AS MATERIALIZED (
+            SELECT *, row_number() OVER (ORDER BY score DESC, chunk_id) AS rank
+            FROM text_docs ORDER BY score DESC, chunk_id LIMIT %s
+        ), fused AS (
+            SELECT coalesce(v.cve_id, t.cve_id) AS cve_id,
+                   coalesce(v.chunk_id, t.chunk_id) AS chunk_id,
+                   v.rank AS vector_rank, t.rank AS text_rank,
+                   coalesce(1.0 / (60 + v.rank), 0) + coalesce(1.0 / (60 + t.rank), 0) AS rrf_score,
+                   v.distance, coalesce(1.0 - v.distance, t.score) AS score
+            FROM v FULL JOIN t USING (cve_id)
         )
-        rows = cursor.fetchall()
-        names = [desc.name for desc in cursor.description]
-    return _dedupe_documents([dict(zip(names, row)) for row in rows], k)
+        SELECT {RESULT_COLUMNS}, f.vector_rank, f.text_rank, f.rrf_score::float8,
+               f.distance, f.score, (SELECT count(*) FROM v) AS vector_count
+        FROM fused f JOIN chunks c USING (chunk_id) JOIN documents d ON d.document_id = c.document_id
+        ORDER BY f.rrf_score DESC, f.cve_id LIMIT %s
+    """
+    with conn.transaction():
+        _vector_settings(conn, index_mode, filters, ef_search, ivf_probes)
+        rows = _rows(conn, sql, (*vector_args, *text_args, candidates, candidates, k), plans, "hybrid")
+    if filters and index_mode in {"hnsw", "auto"} and (not rows or rows[0]["vector_count"] < candidates):
+        rows = _search_hybrid(conn, query, query_vector, k, filters, "exact", ef_search, ivf_probes, plans)
+        for row in rows:
+            row["hnsw_filter_fallback"] = True
+    for row in rows:
+        row.pop("vector_count", None)
+    return rows
 
 
 def retrieve(query: str, mode: str = "hybrid", k: int = 5, filters: dict | None = None,
-             index_mode: str = "auto", ef_search: int = 100, ivf_probes: int = 8) -> list[dict]:
+             index_mode: str = "auto", ef_search: int = 100, ivf_probes: int = 8,
+             plans: list | None = None) -> list[dict]:
     if mode not in {"vector", "full_text", "hybrid"}:
         raise ValueError("mode must be vector, full_text, or hybrid")
+    if k < 1:
+        raise ValueError("k must be positive")
     identifier = CVE_ID_RE.search(query)
     if identifier:
         with connect() as conn:
@@ -185,21 +249,7 @@ def retrieve(query: str, mode: str = "hybrid", k: int = 5, filters: dict | None 
     query_vector = embed_query(query) if mode in {"vector", "hybrid"} else None
     with connect() as conn:
         if mode == "vector":
-            return search_vector(conn, query_vector, k, filters, index_mode, ef_search, ivf_probes)
+            return search_vector(conn, query_vector, k, filters, index_mode, ef_search, ivf_probes, plans=plans)
         if mode == "full_text":
-            return search_full_text(conn, query, k, filters)
-        vector_hits = search_vector(conn, query_vector, max(3 * k, 10), filters, index_mode, ef_search, ivf_probes)
-        text_hits = search_full_text(conn, query, max(3 * k, 10), filters)
-
-    fused = {}
-    for rank, row in enumerate(vector_hits, start=1):
-        cve = row["cve_id"]
-        fused.setdefault(cve, {**row, "rrf_score": 0.0, "vector_rank": None, "text_rank": None})
-        fused[cve]["rrf_score"] += 1.0 / (60 + rank)
-        fused[cve]["vector_rank"] = rank
-    for rank, row in enumerate(text_hits, start=1):
-        cve = row["cve_id"]
-        fused.setdefault(cve, {**row, "rrf_score": 0.0, "vector_rank": None, "text_rank": None})
-        fused[cve]["rrf_score"] += 1.0 / (60 + rank)
-        fused[cve]["text_rank"] = rank
-    return sorted(fused.values(), key=lambda row: row["rrf_score"], reverse=True)[:k]
+            return search_full_text(conn, query, k, filters, plans=plans)
+        return _search_hybrid(conn, query, query_vector, k, filters, index_mode, ef_search, ivf_probes, plans)

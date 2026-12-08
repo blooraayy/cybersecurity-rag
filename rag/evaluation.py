@@ -76,8 +76,11 @@ def evaluate() -> dict:
         }
         expected = set(question.get("expected_cve_ids", []))
         for mode in ("vector", "full_text", "hybrid"):
-            results = retrieve(question["question"], mode=mode, k=10, filters=question.get("filters") or {})
+            plans = []
+            results = retrieve(question["question"], mode=mode, k=10,
+                               filters=question.get("filters") or {}, index_mode="exact", plans=plans)
             metrics = _metrics(results, expected)
+            metrics["query_plans"] = plans
             row["modes"][mode] = metrics
             by_mode[mode].append((row, metrics))
         per_question.append(row)

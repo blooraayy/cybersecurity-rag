@@ -217,14 +217,19 @@ def _ingest_batch(conn, records, model, tokenizer, token_budget, strategy, passa
             document_ids[record["cve_id"]] = row[0]
             if record["needs_embedding"]:
                 conn.execute("DELETE FROM chunks WHERE document_id=%s", (row[0],))
+            else:
+                conn.execute(
+                    "UPDATE chunks SET language=%s WHERE document_id=%s AND language <> %s",
+                    (meta["language"], row[0], meta["language"]),
+                )
 
         chunk_rows = []
         for ((record, chunk_index, chunk), vector) in zip(to_embed, vectors):
-            chunk_rows.append((document_ids[record["cve_id"]], chunk_index, chunk, chunk, vector))
+            chunk_rows.append((document_ids[record["cve_id"]], chunk_index, chunk, record["metadata"]["language"], vector))
         if chunk_rows:
             conn.cursor().executemany(
-                """INSERT INTO chunks (document_id, chunk_index, content, search_vector, embedding)
-                   VALUES (%s, %s, %s, to_tsvector('simple', %s), %s::vector)""",
+                """INSERT INTO chunks (document_id, chunk_index, content, language, embedding)
+                   VALUES (%s, %s, %s, %s, %s::vector)""",
                 chunk_rows,
             )
 

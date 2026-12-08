@@ -22,10 +22,8 @@ def install_schema(schema_file: Path | None = None) -> None:
     path = schema_file or PROJECT_ROOT / "sql" / "schema.sql"
     sql = path.read_text(encoding="utf-8")
     with connect() as conn:
-        for statement in sql.split(";"):
-            statement = statement.strip()
-            if statement:
-                conn.execute(statement)
+        conn.execute(sql, prepare=False)
+
 
 
 def vector_literal(values) -> str:
